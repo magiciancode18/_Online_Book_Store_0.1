@@ -1,0 +1,27 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace Backend.Models
+{
+    public class Book
+    {
+        public int BookId { get; set; }
+        public string? Title { get; set; }
+        public string? Description { get; set; }
+        public double Price { get; set; }
+        public int Stock { get; set; }
+
+        public int AuthorId { get; set; }
+
+        // Many Books → One Author
+        public Author Author { get; set; }
+
+        // One Book → Many CartItems
+        public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
+
+        // One Book → Many OrderItems
+        public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+    }
+}
